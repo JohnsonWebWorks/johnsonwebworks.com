@@ -1,0 +1,8 @@
+# Files in this repo that are not part of the website (same syntax as .gitignore)
+.git
+.gitignore
+.assetsignore
+.claude
+node_modules
+wrangler.jsonc
+README.md

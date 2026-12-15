@@ -2,7 +2,7 @@
 
 The website for Johnson Web Works, a web design and hosting studio in Maple Grove, MN.
 
-A static site: plain HTML and CSS, no build step. Hosted on Cloudflare Pages.
+A static site: plain HTML and CSS, no build step. Hosted on Cloudflare Workers (static assets).
 
 ## Files
 
@@ -17,14 +17,18 @@ A static site: plain HTML and CSS, no build step. Hosted on Cloudflare Pages.
 | `assets/jww-logo-original*.png` | Original black-on-white logos (not used by the pages) |
 | `images/jww-logo.png` | Logo loaded by the email signature; keep this path |
 | `robots.txt`, `sitemap.xml` | For search engines; update `sitemap.xml` when pages are added |
+| `wrangler.jsonc` | Cloudflare config: serves this folder, with `404.html` for missing pages |
+| `.assetsignore` | Repo files Cloudflare must not publish; add new non-site files here |
 
-## Deploying on Cloudflare Pages
+## Deploying on Cloudflare
 
-- Framework preset: None
+In Workers & Pages: Create application → From Git repository → this repo.
+
 - Build command: (leave empty)
-- Build output directory: `/`
+- Deploy command: `npx wrangler deploy` (the default)
 
-Cloudflare serves `404.html` automatically for missing pages.
+Every push to `main` redeploys. Settings come from `wrangler.jsonc`; keep the
+Worker's name in the dashboard the same as `name` there (`johnsonwebworks`).
 
 ## Previewing locally
 

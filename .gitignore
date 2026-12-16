@@ -6,3 +6,6 @@ desktop.ini
 # Editor / tool folders
 .vscode/
 .claude/
+
+# Cloudflare Wrangler temp files
+.wrangler/

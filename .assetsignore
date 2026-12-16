@@ -4,5 +4,6 @@
 .assetsignore
 .claude
 node_modules
+.wrangler
 wrangler.jsonc
 README.md
